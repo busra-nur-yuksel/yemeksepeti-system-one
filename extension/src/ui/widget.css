@@ -1,0 +1,581 @@
+:host {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1f242d;
+  --st-primary: #fa0050;
+  --st-primary-hover: #d80045;
+  --st-primary-soft: #fff0f5;
+  --st-surface: #ffffff;
+  --st-border: #ebedf0;
+  --st-text: #1f242d;
+  --st-muted: #5d6675;
+  --st-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
+  --st-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.st-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.st-container > * {
+  pointer-events: auto;
+}
+
+/* Öneri kartı ile Geliştirici Panelinin birbirini örtmesini önleyen düzen */
+.st-workspace {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+}
+
+.st-user-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.st-slot-dev,
+.st-slot-toast,
+.st-slot-dev-toggle {
+  display: contents;
+}
+
+.st-workspace[hidden],
+.st-user-slot[hidden] {
+  display: none !important;
+}
+
+/* Tetikleyici Karar Yardımcısı (Sade, engelleyici olmayan kart) */
+.st-prompt-box {
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius);
+  box-shadow: var(--st-shadow);
+  padding: 14px 16px;
+  width: 312px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-prompt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.st-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--st-primary);
+  letter-spacing: 0.01em;
+}
+
+.st-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--st-primary);
+  display: inline-block;
+}
+
+.st-demo-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.st-close-btn {
+  border: none;
+  background: transparent;
+  color: var(--st-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-close-btn:hover {
+  background: #f3f4f6;
+  color: var(--st-text);
+}
+
+.st-close-btn:focus-visible,
+.st-primary-btn:focus-visible,
+.st-secondary-btn:focus-visible,
+.st-dev-toggle:focus-visible {
+  outline: 2px solid var(--st-primary);
+  outline-offset: 2px;
+}
+
+.st-prompt-copy {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--st-text);
+}
+
+.st-primary-btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: var(--st-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.st-primary-btn:hover {
+  background: var(--st-primary-hover);
+}
+
+.st-primary-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.st-secondary-btn {
+  border: 1px solid var(--st-border);
+  background: #f9fafb;
+  color: var(--st-text);
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+
+.st-secondary-btn:hover {
+  background: #f3f4f6;
+}
+
+.st-disclaimer {
+  font-size: 11px;
+  color: #7c8594;
+  text-align: center;
+  margin: 0;
+}
+
+/* Tek Yemek Öneri Kartı */
+.st-result-card {
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius);
+  box-shadow: var(--st-shadow);
+  width: 344px;
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.st-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  background: var(--st-primary-soft);
+  border-bottom: 1px solid #ffd8e6;
+}
+
+.st-result-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #a50036;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-dish-media {
+  width: 100%;
+  height: 156px;
+  background: #f7f8fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--st-border);
+}
+
+.st-dish-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-dish-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #8b95a5;
+  font-size: 12px;
+}
+
+.st-result-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-dish-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--st-text);
+  line-height: 1.3;
+}
+
+.st-dish-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.st-restaurant-name {
+  color: var(--st-muted);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-dish-price {
+  color: var(--st-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.st-rationale {
+  margin: 4px 0 6px;
+  padding: 9px 11px;
+  background: #f8f9fb;
+  border-left: 3px solid var(--st-primary);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.st-notice {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.st-toast {
+  background: #1f242d;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  max-width: 344px;
+  box-shadow: var(--st-shadow);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.st-toast button {
+  background: transparent;
+  border: none;
+  color: #d1d5db;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 2px;
+}
+
+/* Geliştirici Paneli (Yalnızca Geliştirici Modu açıkken render edilir) */
+.st-dev-toggle {
+  border: 1px solid #d1d5db;
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-dev-panel {
+  width: 540px;
+  max-width: calc(100vw - 384px);
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #111827;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.st-dev-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #374151;
+  padding: 11px 14px;
+  flex-shrink: 0;
+}
+
+.st-dev-body {
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  flex: 1;
+}
+
+.st-dev-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-dev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.st-dev-stat {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.st-dev-stat-label {
+  color: #9ca3af;
+  font-size: 10.5px;
+}
+
+.st-dev-stat-val {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.st-dev-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #374151;
+}
+
+.st-dev-section-title {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #fca5a5;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.st-dev-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+}
+
+.st-dev-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.st-dev-table th,
+.st-dev-table td {
+  border-bottom: 1px solid #374151;
+  padding: 6px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.st-dev-col-dish {
+  white-space: normal !important;
+  min-width: 150px;
+  max-width: 210px;
+}
+
+.st-dev-table th {
+  color: #9ca3af;
+  font-weight: 600;
+  background: #1a2231;
+}
+
+.st-dev-winner-row {
+  background: rgba(250, 0, 80, 0.22);
+}
+
+.st-dev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.st-dev-btn {
+  border: 1px solid #4b5563;
+  background: #1f2937;
+  color: #f9fafb;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.st-dev-btn:hover {
+  background: #374151;
+}
+
+.st-dev-btn-primary {
+  background: var(--st-primary);
+  border-color: var(--st-primary);
+}
+
+.st-dev-btn-primary:hover {
+  background: var(--st-primary-hover);
+}
+
+.st-dev-note {
+  font-size: 10.5px;
+  color: #9ca3af;
+  margin: 4px 0 0;
+}
+
+.st-dev-warn {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid #d97706;
+  color: #fde68a;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.st-dev-details {
+  margin-top: 6px;
+}
+
+.st-dev-details summary {
+  cursor: pointer;
+  font-size: 10.5px;
+  color: #fcd34d;
+  user-select: none;
+}
+
+.st-dev-code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: rgba(17, 24, 39, 0.72);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: #fef3c7;
+  word-break: break-all;
+  max-height: 84px;
+  overflow-y: auto;
+}
+
+@media (max-width: 920px) {
+  .st-workspace {
+    flex-direction: column;
+    align-items: flex-end;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .st-dev-panel {
+    width: min(520px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: 46vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .st-container {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    align-items: stretch;
+  }
+  .st-workspace,
+  .st-user-slot {
+    width: 100%;
+    align-items: stretch;
+  }
+  .st-prompt-box,
+  .st-result-card,
+  .st-dev-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+}

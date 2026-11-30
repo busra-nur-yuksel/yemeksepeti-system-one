@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şanslı Tabak — Ayarlar</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Şanslı Tabak" width="40" height="40" />
+        <div>
+          <h1>Şanslı Tabak</h1>
+          <p class="subtitle">Yemeksepeti için Jev / System One yaklaşımına dayalı tek kararlı yardımcı</p>
+        </div>
+      </div>
+      <span class="badge">Bağımsız Akademik Eklenti</span>
+    </header>
+
+    <section class="card">
+      <h2>Genel Ayarlar</h2>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Eklentiyi Etkinleştir</strong>
+          <p>Yemeksepeti'nde kararsızlık algılandığında "Kendimi Şanslı Hissediyorum" yardımcısını gösterir.</p>
+        </div>
+        <input type="checkbox" id="enabled" />
+      </label>
+
+      <div class="field-group">
+        <label for="cityCode"><strong>Şehir Seçimi (81 İl)</strong></label>
+        <p class="hint">Hava durumuna göre bağlamsal puanlama için kullanılır. Siz seçmeden konum varsayılmaz.</p>
+        <div class="city-row">
+          <select id="cityCode">
+            <option value="">Şehir seçilmedi (Hava durumu kapalı)</option>
+          </select>
+          <button type="button" id="useGeoBtn" class="btn btn-secondary">Tarayıcı Konumumu Kullan</button>
+        </div>
+        <div id="weatherStatus" class="status-pill"></div>
+      </div>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Hava Durumu Faktörünü Kullan</strong>
+          <p>Open-Meteo API üzerinden güncel sıcaklık ve yağış bilgisini değerlendirir (API anahtarı gerekmez).</p>
+        </div>
+        <input type="checkbox" id="weatherEnabled" />
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Geçmiş Sipariş Analizine İzin Ver</strong>
+          <p>Yalnızca Yemeksepeti'nde geçmiş siparişler sayfanızı açtığınızda görünen yemek, restoran ve fiyat özetlerini yerel olarak analiz eder. Adres, ödeme veya oturum bilgisi alınmaz.</p>
+        </div>
+        <input type="checkbox" id="allowPastOrdersAnalysis" />
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Demo Modu (Sunum ve Test)</strong>
+          <p>Örnek aday havuzu, davranış sinyalleri ve hava durumu ile kontrollü sunum sağlar. Demo verileri gerçek kullanıcı verileriyle kesinlikle karışmaz ve DEMO olarak etiketlenir.</p>
+        </div>
+        <input type="checkbox" id="demoMode" />
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Geliştirici Modu</strong>
+          <p>Yemeksepeti üzerinde Geliştirici Panelini ve aşağıda gelişmiş karar motoru ayarlarını açar.</p>
+        </div>
+        <input type="checkbox" id="developerMode" />
+      </label>
+    </section>
+
+    <section class="card dev-only" id="devSection" hidden>
+      <div class="section-head">
+        <h2>Geliştirici ve Karar Motoru Ayarları</h2>
+        <span class="dev-pill">Geliştirici Modu</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="hesitationThreshold"><strong>Kararsızlık Eşiği (0–100)</strong></label>
+          <input type="number" id="hesitationThreshold" min="10" max="100" step="1" />
+          <p class="hint">Varsayılan: 55. Sunum sırasında daha hızlı tetiklemek için düşürülebilir.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="cooldownMinutes"><strong>Öneri Kapatma Bekleme Süresi (dk)</strong></label>
+          <input type="number" id="cooldownMinutes" min="1" max="120" step="1" />
+          <p class="hint">Varsayılan: 10 dakika.</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <strong>Karar Faktörü Ağırlıkları (Otomatik Normalize Edilir)</strong>
+        <p class="hint">Bir faktörün verisi eksikse kalan faktörlerin ağırlıkları otomatik olarak toplam %100 olacak şekilde yeniden dağıtılır.</p>
+        <div class="weights-grid">
+          <label>
+            Oturum İlgisi (%)
+            <input type="number" id="wSessionInterest" min="0" max="100" step="1" />
+          </label>
+          <label>
+            Geçmiş Tercihler (%)
+            <input type="number" id="wPastPreference" min="0" max="100" step="1" />
+          </label>
+          <label>
+            Hava Durumu (%)
+            <input type="number" id="wWeatherFit" min="0" max="100" step="1" />
+          </label>
+          <label>
+            Günün Saati (%)
+            <input type="number" id="wTimeOfDayFit" min="0" max="100" step="1" />
+          </label>
+          <label>
+            Fiyat Uyumu (%)
+            <input type="number" id="wPriceFit" min="0" max="100" step="1" />
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="decisionEngineMode"><strong>Kullanılacak Karar Motoru</strong></label>
+        <select id="decisionEngineMode">
+          <option value="local">Yerel Deterministik Motor (Düşük gecikme, çevrimdışı)</option>
+          <option value="external">Harici Sınıflandırıcı Proxy (Groq / Google AI Studio + Yerel Geri Dönüş)</option>
+        </select>
+        <p class="hint">
+          <strong>Veri Bildirimi:</strong> Harici model seçildiğinde yalnızca sınırlı aday havuzunun anonim özellikleri (aday kimliği, mutfak etiketi, kategori, fiyat, etkileşim sayıları ve hava/saat bağlamı) yerel <code>127.0.0.1</code> proxy sunucusu üzerinden Groq/Gemini'ye iletilir. Adres, kullanıcı adı, telefon, ödeme veya oturum bilgisi <strong>gönderilmez</strong>. API anahtarı eklentide saklanmaz; hata, zaman aşımı veya kota aşımında yerel deterministik motor otomatik devreye girer.
+        </p>
+      </div>
+
+      <div class="grid-2" id="externalConfigRow">
+        <div class="field-group">
+          <label for="externalProxyUrl"><strong>Yerel Proxy Adresi</strong></label>
+          <input type="url" id="externalProxyUrl" placeholder="http://127.0.0.1:8787" />
+        </div>
+        <div class="field-group">
+          <label for="externalTimeoutMs"><strong>Zaman Aşımı (ms)</strong></label>
+          <input type="number" id="externalTimeoutMs" min="500" max="10000" step="100" />
+        </div>
+      </div>
+
+      <div class="dev-actions">
+        <button type="button" id="resetDevDefaultsBtn" class="btn btn-secondary">Varsayılan Eşikleri ve Ağırlıkları Yükle</button>
+      </div>
+    </section>
+
+    <section class="card danger-card">
+      <h2>Gizlilik ve Yerel Veriler</h2>
+      <p class="hint">
+        Şanslı Tabak tüm inceleme ve tercih özetlerini yalnızca tarayıcınızda yerel olarak (Chrome Storage API) saklar.
+        Ödeme, giriş ve adres sayfalarında takip otomatik olarak durdurulur.
+      </p>
+      <div class="privacy-actions">
+        <button type="button" id="clearDataBtn" class="btn btn-danger">Tüm Yerel Verilerimi Sil</button>
+        <span id="dataSummary" class="hint"></span>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <div id="saveBanner" class="save-banner" role="status" aria-live="polite"></div>
+      <button type="button" id="saveBtn" class="btn btn-primary">Ayarları Kaydet</button>
+    </footer>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
