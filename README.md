@@ -5,6 +5,11 @@
 
 > **Önemli Not:** **Şanslı Tabak** resmi bir Yemeksepeti ürünü değildir; üniversite Deneyim Mühendisliği dersi kapsamında geliştirilen bağımsız bir tarayıcı eklentisidir. Kullanıcı adına otomatik sipariş vermez, ödeme yapmaz ve sepete otomatik ürün eklemez.
 
+## Demo Videosu
+
+- **YouTube Demo Videosu:** [Şanslı Tabak — Canlı Yemeksepeti Demo Videosunu İzle](https://www.youtube.com/watch?v=fi6e3XVXPdg)
+- **Kurulabilir Eklenti ve Sürüm Paketi (`v1.0.0`):** [GitHub Release v1.0.0 (`sansli-tabak-v1.0.0.zip`)](https://github.com/busra-nur-yuksel/yemeksepeti-system-one/releases/tag/v1.0.0)
+
 ---
 
 ## İçindekiler
